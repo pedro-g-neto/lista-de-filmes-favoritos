@@ -19,6 +19,10 @@ def remove_filme(indice):
         filmes.pop(indice)
         session['filmes'] = filmes
 
+def contar_filmes(filmes):
+    contagem = len(filmes)
+    return contagem
+
 @app.route('/', methods=['GET', 'POST'])
 def index():
     if request.method == 'POST':
@@ -28,7 +32,8 @@ def index():
             return redirect(url_for('sucesso'))
     
     filmes = get_filmes()
-    return render_template('index.html', filmes=filmes)
+    contagem = contar_filmes(filmes)
+    return render_template('index.html', filmes=filmes, contagem=contagem)
 
 @app.route('/remover/<int:indice>')
 def remover(indice):
