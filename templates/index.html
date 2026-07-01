@@ -10,7 +10,7 @@
     <ul class="movie-list">
         {% for filme in filmes %}
             <li>
-                <span class="movie-title">{{ tarefa }}</span>
+                <span class="movie-title">{{ filme }}</span>
                 <a href="{{ url_for('remover', indice=loop.index0) }}" class="btn-remove">Remover</a>
             </li>
         {% else %}
