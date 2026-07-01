@@ -8,7 +8,7 @@ app.secret_key = 'pedro_gomes_de_andrade_neto'
 def get_filmes():
     return session.get('filmes', [])
 
-def add_filmes(titulo):
+def add_filme(titulo):
     filmes = get_filmes()
     filmes.append(titulo)
     session['filmes'] = filmes
@@ -18,3 +18,14 @@ def remove_filme(indice):
     if 0 <= indice < len(filmes):
         filmes.pop(indice)
         session['filmes'] = filmes
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'POST':
+        titulo = request.form.get('titulo')
+        if titulo:
+            add_filme(titulo)
+            return redirect(url_for('sucesso'))
+    
+    filmes = get_filmes()
+    return render_template('index.html', filmes=filmes)
