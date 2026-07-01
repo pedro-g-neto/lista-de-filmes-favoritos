@@ -29,3 +29,9 @@ def index():
     
     filmes = get_filmes()
     return render_template('index.html', filmes=filmes)
+
+@app.route('/remover/<int:indice>')
+def remover(indice):
+    remove_filme(indice)
+    return redirect(url_for('index'))
+
