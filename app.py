@@ -35,3 +35,10 @@ def remover(indice):
     remove_filme(indice)
     return redirect(url_for('index'))
 
+@app.route('/sucesso')
+def sucesso():
+    return render_template('sucesso.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
